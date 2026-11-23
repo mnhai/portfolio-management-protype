@@ -724,18 +724,6 @@ def main():
             fig_attr.update_layout(height=340, yaxis_title="Cumulative Active ($1)", hovermode="x unified", margin=dict(t=20))
             st.plotly_chart(fig_attr, width="stretch")
 
-        # Non-overlapping Top / Bottom Beta Tickers
-        if not b60_clean.empty and len(ticker_list) >= 2:
-            latest_b = b60_clean.ffill().iloc[-1].sort_values(ascending=False)
-            k_split = min(5, max(1, len(latest_b) // 2))
-            tb1, tb2 = st.columns(2)
-            with tb1:
-                st.subheader(f"Highest Beta Names (Top {k_split})")
-                st.dataframe(latest_b.head(k_split).to_frame("60D Beta").style.format("{:.2f}"), width="stretch")
-            with tb2:
-                st.subheader(f"Lowest Beta Names (Bottom {k_split})")
-                st.dataframe(latest_b.tail(k_split).sort_values(ascending=True).to_frame("60D Beta").style.format("{:.2f}"), width="stretch")
-
 
 if __name__ == "__main__":
     main()
