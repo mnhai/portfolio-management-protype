@@ -558,7 +558,8 @@ def main():
         r_left, r_right = st.columns(2)
         with r_left:
             st.subheader("Correlation Matrix")
-            corr = all_returns[ticker_list + ["SPY"]].corr()
+            corr_cols = list(dict.fromkeys(ticker_list + ["SPY"]))
+            corr = all_returns[corr_cols].corr()
             fig_corr = px.imshow(corr, text_auto=".2f", color_continuous_scale="RdBu_r", zmin=-1, zmax=1)
             fig_corr.update_layout(height=360, margin=dict(t=20))
             st.plotly_chart(fig_corr, width="stretch")
